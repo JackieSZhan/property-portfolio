@@ -20,10 +20,10 @@ public class Property {
     private String name;
 
     @Column(nullable = false, length = 200)
-    private String addr1;
+    private String address1;
 
     @Column(length = 100)
-    private String addr2;
+    private String address2;
 
     @Column(nullable = false, length = 100)
     private String city;
