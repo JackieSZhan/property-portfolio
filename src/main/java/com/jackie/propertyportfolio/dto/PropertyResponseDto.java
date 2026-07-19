@@ -11,6 +11,7 @@ import lombok.*;
 @AllArgsConstructor
 @Builder
 public class PropertyResponseDto {
+    private Long id;
     private String name;
     private String address1;
     private String address2;
