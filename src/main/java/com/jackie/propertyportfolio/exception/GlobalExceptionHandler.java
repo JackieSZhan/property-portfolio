@@ -1,53 +1,102 @@
 package com.jackie.propertyportfolio.exception;
 
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    // Step 1: Handle resource not found errors (HTTP 404)
-
+    // Returns 404 when a requested resource cannot be found.
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleResourceNotFoundException(ResourceNotFoundException exception) {
+    public ResponseEntity<ErrorResponse> handleResourceNotFoundException(
+            ResourceNotFoundException exception, HttpServletRequest request) {
 
-        ErrorResponse error = ErrorResponse.builder()
-                .status(HttpStatus.NOT_FOUND.value())
-                .message(exception.getMessage())
-                .build();
-
+        ErrorResponse error = buildHelper(HttpStatus.NOT_FOUND, exception.getMessage(), request, null);
         return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
     }
 
-    // Step 2: Handle DTO validation errors from @Valid (HTTP 400)
-    // Exception: MethodArgumentNotValidException
+    // Returns 409 when a resource already exists according to business rules.
+    @ExceptionHandler(DuplicateResourceException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateResourceException(
+            DuplicateResourceException exception, HttpServletRequest request) {
+
+        ErrorResponse error = buildHelper(HttpStatus.CONFLICT, exception.getMessage(), request, null);
+        return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+    }
+
+    // Returns 400 with field-specific messages when an @Valid request fails validation.
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handleMethodArgumentNotValidException(MethodArgumentNotValidException exception) {
-        ErrorResponse error = ErrorResponse.builder()
-                .status(HttpStatus.BAD_REQUEST.value())
-                .message(exception.getMessage())
-                .build();
+    public ResponseEntity<ErrorResponse> handleMethodArgumentNotValidException(
+            MethodArgumentNotValidException exception, HttpServletRequest request) {
+
+        List<String> validationErrors = exception.getBindingResult().getFieldErrors().stream()
+                .map(fieldError -> fieldError.getField() + ": " + fieldError.getDefaultMessage())
+                .toList();
+
+        ErrorResponse error = buildHelper(
+                HttpStatus.BAD_REQUEST,
+                "Validation failed for one or more fields",
+                request,
+                validationErrors
+        );
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
-
-
-    // Step 3: Handle invalid method arguments (HTTP 400)
-    // Exception: IllegalArgumentException
+    // Returns 400 when application code rejects an invalid argument.
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ErrorResponse> handleIllegalArgumentException(IllegalArgumentException exception) {
+    public ResponseEntity<ErrorResponse> handleIllegalArgumentException(
+            IllegalArgumentException exception, HttpServletRequest request) {
 
+        ErrorResponse error = buildHelper(HttpStatus.BAD_REQUEST, exception.getMessage(), request, null);
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
+    // Returns 409 when an operation violates a database constraint.
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrityViolationException(
+            DataIntegrityViolationException exception, HttpServletRequest request) {
 
-    // Step 4: Handle database constraint errors such as duplicate or null values (HTTP 409 or 400)
-    // Exception: DataIntegrityViolationException
+        ErrorResponse error = buildHelper(
+                HttpStatus.CONFLICT,
+                "The operation conflicts with an existing database record",
+                request,
+                null
+        );
+        return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+    }
 
-    // Step 5: Handle all unexpected errors as a final fallback (HTTP 500)
-    // Exception: Exception
+    // Final fallback for unexpected errors. Internal exception details are not exposed.
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponse> handleException(
+            Exception exception, HttpServletRequest request) {
 
+        ErrorResponse error = buildHelper(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "An unexpected error occurred. Please try again later.",
+                request,
+                null
+        );
+        return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    private ErrorResponse buildHelper(HttpStatus status, String message,
+                                      HttpServletRequest request, List<String> validationErrors) {
+
+        return ErrorResponse.builder()
+                .timestamp(LocalDateTime.now())
+                .status(status.value())
+                .message(message)
+                .path(request.getRequestURI())
+                .validationErrors(validationErrors)
+                .build();
+    }
 
 }
