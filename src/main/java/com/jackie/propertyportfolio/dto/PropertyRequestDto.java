@@ -17,10 +17,7 @@ public class PropertyRequestDto {
 
     @NotBlank(message = "Address is Required")
     @Size(max = 200, message = "Address must not exceed 200 characters")
-    private String address1;
-
-    @Size(max = 100, message = "Address line 2 must not exceed 100 characters")
-    private String address2;
+    private String address;
 
     @NotBlank(message = "City is Required")
     @Size(max = 100, message = "City must not exceed 100 characters")

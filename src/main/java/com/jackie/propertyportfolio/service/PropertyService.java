@@ -13,6 +13,8 @@ public interface PropertyService {
 
     List<PropertyResponseDto> getAllProperties();
 
+    List<PropertyResponseDto>   searchProperties(String keyword);
+
     PropertyResponseDto updateProperty(PropertyRequestDto request, Long id);
 
     void deleteProperty(Long id);

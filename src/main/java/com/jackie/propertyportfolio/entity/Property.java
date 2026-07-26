@@ -5,12 +5,12 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "properties")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@Table(name = "properties")
 public class Property {
     @Id // marks the primary key field
     @GeneratedValue(strategy = GenerationType.IDENTITY) // let the database auto increment this
@@ -20,10 +20,7 @@ public class Property {
     private String name;
 
     @Column(nullable = false, length = 200)
-    private String address1;
-
-    @Column(length = 100)
-    private String address2;
+    private String address;
 
     @Column(nullable = false, length = 100)
     private String city;
@@ -31,7 +28,7 @@ public class Property {
     @Column(nullable = false, length = 2)
     private String state;
 
-    @Column(nullable = false, length = 20)
+    @Column(name = "zip_code", nullable = false, length = 20)
     private String zipCode;
 
     @Column(nullable = false, length = 20)
@@ -40,7 +37,5 @@ public class Property {
 
     @Column
     private Boolean active;
-
-
 
 }

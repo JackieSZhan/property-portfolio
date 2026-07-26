@@ -13,8 +13,7 @@ import lombok.*;
 public class PropertyResponseDto {
     private Long id;
     private String name;
-    private String address1;
-    private String address2;
+    private String address;
     private String city;
     private String state;
     private String zipCode;
