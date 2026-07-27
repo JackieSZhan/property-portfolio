@@ -3,6 +3,8 @@ package com.jackie.propertyportfolio.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
+
 @Entity
 @Getter
 @Setter
@@ -15,16 +17,18 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
     private String email;
 
     @Column(nullable = false)
-    private String passwordHash;
+    private String password;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 20)
     private String role;
 
-    private String firstName;
-    private String lastName;
+    @Column(name = "full_name", nullable = false, length = 100)
+    private String fullName;
 
+    @Column(nullable = false)
+    private Boolean active;
 }

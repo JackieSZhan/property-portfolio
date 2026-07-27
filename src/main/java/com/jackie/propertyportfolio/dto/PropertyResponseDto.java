@@ -1,8 +1,6 @@
 package com.jackie.propertyportfolio.dto;
 
 import com.jackie.propertyportfolio.enums.PropertyType;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 import lombok.*;
 
 @Getter
