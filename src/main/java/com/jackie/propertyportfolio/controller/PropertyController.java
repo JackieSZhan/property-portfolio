@@ -58,10 +58,10 @@ public class PropertyController {
     }
 
     @PatchMapping("/{id}/status")
-    public ResponseEntity<PropertyResponseDto> updatePropertyStatus(@PathVariable Long id, @RequestParam Boolean active) {
+    public ResponseEntity<PropertyResponseDto> updatePropertyStatus(@PathVariable Long id, @RequestParam Boolean status) {
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .body(propertyService.updatePropertyStatus(id, active)
+                .body(propertyService.updatePropertyStatus(id, status)
                 );
     }
 

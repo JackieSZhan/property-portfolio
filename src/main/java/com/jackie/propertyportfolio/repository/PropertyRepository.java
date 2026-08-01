@@ -16,7 +16,7 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
 
     List<Property> findByType(PropertyType type);
 
-    List<Property> findByActive(Boolean active);
+    List<Property> findByStatus(Boolean status);
 
     boolean existsByAddressIgnoreCaseAndCityIgnoreCaseAndStateIgnoreCaseAndZipCode(
             String address,

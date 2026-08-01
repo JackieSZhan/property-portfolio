@@ -45,7 +45,7 @@ public class PropertyServiceImpl implements PropertyService {
                 .state(request.getState())
                 .zipCode(request.getZipCode())
                 .type(request.getType())
-                .active(true)
+                .status(true)
                 .build();
 
         return toResponseDto(propertyRepository.save(property));
@@ -111,9 +111,9 @@ public class PropertyServiceImpl implements PropertyService {
     }
 
     @Override
-    public PropertyResponseDto updatePropertyStatus(Long id, Boolean active) {
+    public PropertyResponseDto updatePropertyStatus(Long id, Boolean status) {
         Property property = findPropertyOrThrow(id);
-        property.setActive(active);
+        property.setStatus(status);
         return toResponseDto(propertyRepository.save(property));
     }
 
@@ -133,7 +133,7 @@ public class PropertyServiceImpl implements PropertyService {
                 .state(property.getState())
                 .zipCode(property.getZipCode())
                 .type(property.getType())
-                .active(property.getActive())
+                .status(property.getStatus())
                 .build();
     }
 }

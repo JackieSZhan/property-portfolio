@@ -13,12 +13,12 @@ public interface PropertyService {
 
     List<PropertyResponseDto> getAllProperties();
 
-    List<PropertyResponseDto>   searchProperties(String keyword);
+    List<PropertyResponseDto> searchProperties(String keyword);
 
     PropertyResponseDto updateProperty(PropertyRequestDto request, Long id);
 
     void deleteProperty(Long id);
 
-    PropertyResponseDto updatePropertyStatus(Long id, Boolean active);
+    PropertyResponseDto updatePropertyStatus(Long id, Boolean status);
 
 }

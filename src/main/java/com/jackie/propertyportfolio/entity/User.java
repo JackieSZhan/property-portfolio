@@ -30,5 +30,5 @@ public class User {
     private String fullName;
 
     @Column(nullable = false)
-    private Boolean active;
+    private Boolean status;
 }

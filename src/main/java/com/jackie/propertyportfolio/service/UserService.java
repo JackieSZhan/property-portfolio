@@ -10,7 +10,7 @@ public interface UserService {
 
     UserResponseDto createUser(UserRequestDto request);
 
-    UserResponseDto findUserById(Long id);
+    UserResponseDto getUserById(Long id);
 
     List<UserResponseDto> getAllUsers();
 
@@ -20,6 +20,6 @@ public interface UserService {
 
     void deleteUser (Long id);
 
-    UserResponseDto updateUserStatus(Boolean active, Long id);
+    UserResponseDto updateUserStatus(Boolean status, Long id);
 
 }

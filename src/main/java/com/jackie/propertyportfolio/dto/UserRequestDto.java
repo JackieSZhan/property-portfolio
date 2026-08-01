@@ -23,8 +23,8 @@ public class UserRequestDto {
     @Size(max = 100, message = "Full name must not exceed 100 characters")
     private String fullName;
 
-    @NotNull(message = "Active status is required")
-    private Boolean active;
+    @NotNull(message = "Status is required")
+    private Boolean status;
 
     // Optional: defaults to "USER" in the service layer if left blank
     @Pattern(regexp = "USER|ADMIN", message = "Role must be USER or ADMIN")

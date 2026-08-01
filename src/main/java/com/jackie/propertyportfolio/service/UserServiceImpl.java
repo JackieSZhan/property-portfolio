@@ -36,7 +36,7 @@ public class UserServiceImpl implements UserService {
                 .fullName(request.getFullName())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .role("USER")
-                .active(true)
+                .status(true)
                 .build();
 
         return toResponseDto(userRepository.save(user));
@@ -45,7 +45,7 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional(readOnly = true)
     @LogExecutionTime
-    public UserResponseDto findUserById(Long id) {
+    public UserResponseDto getUserById(Long id) {
         User user = findUserOrThrow(id);
         return toResponseDto(user);
     }
@@ -96,9 +96,9 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     @LogExecutionTime
-    public UserResponseDto updateUserStatus(Boolean active, Long id) {
+    public UserResponseDto updateUserStatus(Boolean status, Long id) {
         User user = findUserOrThrow(id);
-        user.setActive(active);
+        user.setStatus(status);
         return toResponseDto(userRepository.save(user));
     }
 
@@ -114,7 +114,7 @@ public class UserServiceImpl implements UserService {
                 .email(user.getEmail())
                 .fullName(user.getFullName())
                 .role(user.getRole())
-                .active(user.getActive())
+                .status(user.getStatus())
                 .build();
     }
 }

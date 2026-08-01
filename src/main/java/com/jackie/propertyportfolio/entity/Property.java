@@ -36,6 +36,6 @@ public class Property {
     private PropertyType type;
 
     @Column
-    private Boolean active;
+    private Boolean status;
 
 }

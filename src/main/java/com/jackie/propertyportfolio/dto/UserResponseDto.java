@@ -12,5 +12,5 @@ public class UserResponseDto {
     private String email;
     private String fullName;
     private String role;
-    private Boolean active;
+    private Boolean status;
 }

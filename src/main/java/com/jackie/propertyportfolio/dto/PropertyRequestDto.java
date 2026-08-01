@@ -34,5 +34,5 @@ public class PropertyRequestDto {
     @NotNull(message = "Property type is required")
     private PropertyType type;
 
-    private Boolean active;
+    private Boolean status;
 }

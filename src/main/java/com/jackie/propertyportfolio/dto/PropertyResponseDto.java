@@ -16,5 +16,5 @@ public class PropertyResponseDto {
     private String state;
     private String zipCode;
     private PropertyType type;
-    private Boolean active;
+    private Boolean status;
 }
