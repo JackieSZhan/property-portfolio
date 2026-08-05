@@ -6,6 +6,7 @@ import com.jackie.propertyportfolio.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 //import org.springframework.security.access.prepost.PreAuthorize;
 
@@ -47,14 +48,14 @@ public class UserController {
     }
 
     @PatchMapping("/{id}/status")
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UserResponseDto> updateUserStatus (
            @RequestParam Boolean status, @PathVariable Long id) {
         return ResponseEntity.ok(userService.updateUserStatus(status, id));
     }
 
     @DeleteMapping("/{id}")
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteUser (@PathVariable Long id) {
         userService.deleteUser(id);
         return ResponseEntity.noContent().build();
