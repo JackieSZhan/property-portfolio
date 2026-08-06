@@ -1,0 +1,14 @@
+target/
+.git/
+.idea/
+.env
+*.iml
+*.log
+
+.agents/
+assets/
+docs/
+MISSION.md
+NOTES.md
+RESOURCES.md
+skills-lock.json
