@@ -64,6 +64,40 @@ services:
       user-postgres:
         condition: service_healthy
 
+  property-postgres:
+    image: postgres:17
+    container_name: property-portfolio-property-db
+    environment:
+      POSTGRES_DB: property_service
+      POSTGRES_USER: jackiezhan
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5434:5432"
+    volumes:
+      - property_service_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jackiezhan -d property_service"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  property-service:
+    build:
+      context: ./property-service
+      dockerfile: Dockerfile
+    container_name: property-portfolio-property-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://property-postgres:5432/property_service
+      SPRING_DATASOURCE_USERNAME: jackiezhan
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "8082:8082"
+    depends_on:
+      property-postgres:
+        condition: service_healthy
+
 volumes:
   property_portfolio_data:
   user_service_data:
+  property_service_data:
