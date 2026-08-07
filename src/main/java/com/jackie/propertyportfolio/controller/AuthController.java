@@ -4,6 +4,7 @@ import com.jackie.propertyportfolio.dto.AuthResponseDto;
 import com.jackie.propertyportfolio.dto.LoginRequestDto;
 import com.jackie.propertyportfolio.dto.UserRequestDto;
 import com.jackie.propertyportfolio.dto.UserResponseDto;
+import com.jackie.propertyportfolio.security.CustomUserDetails;
 import com.jackie.propertyportfolio.security.CustomUserDetailsService;
 import com.jackie.propertyportfolio.security.JwtService;
 import com.jackie.propertyportfolio.service.UserService;
@@ -12,11 +13,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -46,6 +45,12 @@ public class AuthController {
                 .token(token)
                 .email(userDetails.getUsername())
                 .build());
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<UserResponseDto> getCurrentUser(@AuthenticationPrincipal CustomUserDetails currentUser) {
+        Long currentUserId = currentUser.getUser().getId();
+        return ResponseEntity.ok(userService.getUserById(currentUserId));
     }
 }
 

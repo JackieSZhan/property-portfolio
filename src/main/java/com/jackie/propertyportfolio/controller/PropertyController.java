@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,6 +19,7 @@ public class PropertyController {
     private final PropertyService propertyService;
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<PropertyResponseDto> createProperty(@RequestBody @Valid PropertyRequestDto request) {
 
         PropertyResponseDto response =
@@ -51,6 +53,7 @@ public class PropertyController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<PropertyResponseDto> updateProperty(@PathVariable Long id, @Valid @RequestBody PropertyRequestDto request) {
         return ResponseEntity
                 .status(HttpStatus.OK)
@@ -58,6 +61,7 @@ public class PropertyController {
     }
 
     @PatchMapping("/{id}/status")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<PropertyResponseDto> updatePropertyStatus(@PathVariable Long id, @RequestParam Boolean status) {
         return ResponseEntity
                 .status(HttpStatus.OK)
@@ -66,6 +70,7 @@ public class PropertyController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deletePropertyById(@PathVariable Long id) {
         propertyService.deleteProperty(id);
         return ResponseEntity.noContent().build();
