@@ -14,7 +14,7 @@ public class LeaseResponseDto {
     private Long id;
     private Long propertyId;
     private Long unitId;
-    private List<TenantSummaryDto> tenants;
+    private List<LeaseTenantResponseDto> tenants;
     private LocalDate startDate;
     private LocalDate endDate;
     private BigDecimal monthlyRent;

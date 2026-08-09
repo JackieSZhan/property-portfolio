@@ -4,7 +4,7 @@ import com.jackie.tenancyservice.aop.LogExecutionTime;
 import com.jackie.tenancyservice.client.PropertyCatalogClient;
 import com.jackie.tenancyservice.dto.LeaseRequestDto;
 import com.jackie.tenancyservice.dto.LeaseResponseDto;
-import com.jackie.tenancyservice.dto.TenantSummaryDto;
+import com.jackie.tenancyservice.dto.LeaseTenantResponseDto;
 import com.jackie.tenancyservice.entity.Lease;
 import com.jackie.tenancyservice.entity.Tenant;
 import com.jackie.tenancyservice.exception.LeaseConflictException;
@@ -154,8 +154,8 @@ public class LeaseServiceImpl implements LeaseService {
     }
 
     private LeaseResponseDto toResponse(Lease lease) {
-        List<TenantSummaryDto> tenants = lease.getTenants().stream()
-                .map(this::toTenantResponse)
+        List<LeaseTenantResponseDto> tenants = lease.getTenants().stream()
+                .map(this::toLeaseTenantResponse)
                 .toList();
 
         return LeaseResponseDto.builder()
@@ -172,8 +172,8 @@ public class LeaseServiceImpl implements LeaseService {
                 .build();
     }
 
-    private TenantSummaryDto toTenantResponse(Tenant tenant) {
-        return TenantSummaryDto.builder()
+    private LeaseTenantResponseDto toLeaseTenantResponse(Tenant tenant) {
+        return LeaseTenantResponseDto.builder()
                 .id(tenant.getId())
                 .fullName(tenant.getFullName())
                 .email(tenant.getEmail())

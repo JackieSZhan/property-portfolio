@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Getter
 @Builder
-public class TenantSummaryDto {
+public class LeaseTenantResponseDto {
     private Long id;
     private String fullName;
     private String email;
