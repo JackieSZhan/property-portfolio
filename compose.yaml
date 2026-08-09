@@ -97,7 +97,45 @@ services:
       property-postgres:
         condition: service_healthy
 
+  tenancy-postgres:
+    image: postgres:17
+    container_name: property-portfolio-tenancy-db
+    environment:
+      POSTGRES_DB: tenancy_service
+      POSTGRES_USER: jackiezhan
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5435:5432"
+    volumes:
+      - tenancy_service_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jackiezhan -d tenancy_service"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  tenancy-service:
+    build:
+      context: ./tenancy-service
+      dockerfile: Dockerfile
+    container_name: property-portfolio-tenancy-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://tenancy-postgres:5432/tenancy_service
+      SPRING_DATASOURCE_USERNAME: jackiezhan
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      PROPERTY_SERVICE_BASE_URL: http://property-service:8082
+      APP_TIME_ZONE: America/Chicago
+    ports:
+      - "8083:8083"
+    depends_on:
+      tenancy-postgres:
+        condition: service_healthy
+      property-service:
+        condition: service_started
+
 volumes:
   property_portfolio_data:
   user_service_data:
   property_service_data:
+  tenancy_service_data:
