@@ -134,8 +134,89 @@ services:
       property-service:
         condition: service_started
 
+  work-order-postgres:
+    image: postgres:17
+    container_name: property-portfolio-work-order-db
+    environment:
+      POSTGRES_DB: work_order_service
+      POSTGRES_USER: jackiezhan
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5436:5432"
+    volumes:
+      - work_order_service_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jackiezhan -d work_order_service"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  work-order-service:
+    build:
+      context: ./work-order-service
+      dockerfile: Dockerfile
+    container_name: property-portfolio-work-order-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://work-order-postgres:5432/work_order_service
+      SPRING_DATASOURCE_USERNAME: jackiezhan
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      PROPERTY_SERVICE_BASE_URL: http://property-service:8082
+    ports:
+      - "8084:8084"
+    depends_on:
+      work-order-postgres:
+        condition: service_healthy
+      property-service:
+        condition: service_started
+
+  accounting-postgres:
+    image: postgres:17
+    container_name: property-portfolio-accounting-db
+    environment:
+      POSTGRES_DB: accounting_service
+      POSTGRES_USER: jackiezhan
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5437:5432"
+    volumes:
+      - accounting_service_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jackiezhan -d accounting_service"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  accounting-service:
+    build:
+      context: ./accounting-service
+      dockerfile: Dockerfile
+    container_name: property-portfolio-accounting-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://accounting-postgres:5432/accounting_service
+      SPRING_DATASOURCE_USERNAME: jackiezhan
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      PROPERTY_SERVICE_BASE_URL: http://property-service:8082
+      TENANCY_SERVICE_BASE_URL: http://tenancy-service:8083
+      WORK_ORDER_SERVICE_BASE_URL: http://work-order-service:8084
+      APP_TIME_ZONE: America/Chicago
+    ports:
+      - "8085:8085"
+    depends_on:
+      accounting-postgres:
+        condition: service_healthy
+      property-service:
+        condition: service_started
+      tenancy-service:
+        condition: service_started
+      work-order-service:
+        condition: service_started
+
 volumes:
   property_portfolio_data:
   user_service_data:
   property_service_data:
   tenancy_service_data:
+  work_order_service_data:
+  accounting_service_data:
